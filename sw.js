@@ -1,6 +1,6 @@
 /* 技服大師之路：離線快取。
  * 更新題庫或程式後，把 CACHE_NAME 的版本號加 1，使用者下次連網開啟時就會換新版。 */
-const CACHE_NAME = "tech-master-v1";
+const CACHE_NAME = "tech-master-v8";
 const CORE_URLS = ["./", "./index.html", "./data.js", "./app.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {

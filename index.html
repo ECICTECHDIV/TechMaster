@@ -104,12 +104,53 @@
   .tag.type-case{background:#EAF1FB;color:#24568F;}
   .tag.type-rec{background:#FBF0E4;color:#8A5414;}
   .tag.type-quiz{background:var(--accent-soft);color:var(--accent);}
+  .tag.type-basic{background:#E8F5EC;color:#2E6B43;}
   .rv{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.9rem;line-height:1.55;}
   .rv b{display:block;font-size:.74rem;margin-bottom:2px;}
   .rv.ng{background:var(--ng-soft);color:#8f2a20;}
   .rv.ok{background:var(--ok-soft);color:#1d6b47;}
   .rbox{margin-top:8px;padding:12px;border:1px solid var(--border);border-radius:12px;background:#FAFAFB;}
   .rta{display:block;width:100%;margin-top:6px;border:1px solid var(--border);border-radius:10px;padding:10px;font:inherit;font-size:.9rem;resize:vertical;}
+
+  /* ===== 版面 v2 ===== */
+  .g-report{--g:#24568F;--g-soft:#EAF1FB;}
+  .g-product{--g:#7A4E9C;--g-soft:#F3EDF8;}
+  .g-basic{--g:#2E6B43;--g-soft:#E8F5EC;}
+  .mode{display:flex;align-items:center;gap:14px;padding:16px 14px 16px 18px;}
+  .mode::before{background:var(--g,var(--accent));}
+  .mode-ic{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:1.15rem;background:var(--g-soft);color:var(--g);}
+  .mode-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .mode-body{flex:1;min-width:0;}
+  .mode h2{margin:0 0 3px;}
+  .mode-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:.75rem;color:var(--ink-soft);font-weight:600;}
+  .mini-bar{height:4px;border-radius:2px;background:var(--border);margin-top:6px;overflow:hidden;}
+  .mini-bar i{display:block;height:100%;background:var(--g);}
+  .mode-go{flex:none;font-size:1.6rem;color:var(--ink-faint);line-height:1;}
+  .prac-head{display:flex;align-items:center;gap:12px;margin:2px 2px 16px;}
+  .prac-head .title{margin:0 0 2px;}
+  .tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:var(--surface);
+    border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm);}
+  .tile b{font-size:.95rem;}
+  .tile span{font-size:.75rem;color:var(--ink-soft);}
+  .tile:active,.mode:active,.opt:active{transform:scale(.985);}
+  .tile.all{flex-direction:row;justify-content:space-between;align-items:center;background:var(--g);border-color:var(--g);color:#fff;padding:15px 16px;margin-bottom:18px;}
+  .tile.all span{color:rgba(255,255,255,.85);font-size:.82rem;}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .opt.choice{display:flex;align-items:flex-start;gap:10px;}
+  .opt .key{flex:none;width:24px;height:24px;border-radius:50%;background:#EEF0F2;color:var(--ink-soft);
+    font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .opt .txt{flex:1;}
+  .opt.ok .key{background:var(--ok);color:#fff;}
+  .opt.ng .key{background:var(--ng);color:#fff;}
+  .explain.good{background:var(--ok-soft);border-color:#BFE3CF;}
+  .explain .report{display:block;padding-top:8px;}
+  .nextbar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);
+    background:rgba(245,246,248,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--border);}
+  .nextbar .btn{display:block;width:100%;max-width:688px;margin:0 auto;}
+  main{padding-bottom:96px;}
+  footer[hidden]{display:none;}
+  .step{color:var(--ink);font-size:.82rem;}
   footer{text-align:center;font-size:.75rem;color:var(--ink-faint);padding:10px 16px 30px;}
 </style>
 </head>
@@ -122,7 +163,7 @@
   </div>
 </header>
 <main id="app"></main>
-<footer>案例與推薦題取自永光技服報告（已匿名）；觀念題取自永光技術手冊與產品 DM</footer>
+<footer>案例與推薦題取自永光技服報告（已匿名）；產品題取自永光技術手冊與產品 DM；基礎題取自染整基礎教育訓練教材</footer>
 <div class="toast" id="toast"></div>
 <script src="./data.js"></script>
 <script src="./app.js"></script>
