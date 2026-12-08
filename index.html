@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>技服大師之路</title>
+<meta name="theme-color" content="#7A4E9C">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root{
+    --accent:#7A4E9C;
+    --accent-soft:#F3EDF8;
+    --ink:#18212B;
+    --ink-soft:#6B7480;
+    --ink-faint:#A3AAB3;
+    --border:#E8EAED;
+    --surface:#fff;
+    --bg:#F5F6F8;
+    --ok:#2E9E6A; --ok-soft:#E8F5EE;
+    --ng:#C0392B; --ng-soft:#FBECEA;
+    --radius:16px;
+    --shadow-sm:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
+    font-size:clamp(17px, 15.7px + 0.17vw, 19px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;}
+  button{font:inherit;color:inherit;cursor:pointer;}
+
+  /* 頁首：白底，標題左側一條識別色色條（依工具開發規範） */
+  header{background:var(--surface);border-bottom:1px solid var(--border);
+    padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;position:sticky;top:0;z-index:5;}
+  .head-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px;}
+  .head-bar{width:6px;height:26px;border-radius:3px;background:var(--accent);}
+  header h1{margin:0;font-size:1.2rem;font-weight:800;flex:1;}
+  .head-btn{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:6px 12px;font-size:.82rem;color:var(--ink-soft);}
+  .head-btn[hidden]{display:none;}
+
+  main{max-width:720px;margin:0 auto;padding:18px 16px 40px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px;margin-bottom:14px;}
+  .muted{color:var(--ink-soft);}
+  .small{font-size:.82rem;}
+
+  /* 首頁模式卡 */
+  .mode{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:18px;margin-bottom:12px;position:relative;overflow:hidden;}
+  .mode::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent);}
+  .mode h2{margin:0 0 6px;font-size:1.05rem;}
+  .mode p{margin:0;font-size:.86rem;color:var(--ink-soft);line-height:1.6;}
+  .mode .stat{margin-top:10px;font-size:.78rem;color:var(--accent);font-weight:700;}
+
+  /* 題目畫面 */
+  .progress{display:flex;justify-content:space-between;font-size:.82rem;color:var(--ink-soft);margin-bottom:10px;}
+  .bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:16px;}
+  .bar i{display:block;height:100%;background:var(--accent);transition:width .3s;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+  .tag{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);}
+  .tag.gray{background:#EEF0F2;color:var(--ink-soft);}
+  h3.title{margin:0 0 6px;font-size:1.1rem;line-height:1.45;}
+  .desc{margin:0;line-height:1.75;font-size:.95rem;}
+  .step{font-size:.8rem;font-weight:700;color:var(--ink-soft);margin:18px 0 8px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:12px 14px;margin:8px 0;line-height:1.55;font-size:.93rem;transition:border-color .15s, background .15s;}
+  .opt:active{transform:scale(.99);}
+  .opt.ok{background:var(--ok-soft);border-color:var(--ok);color:#1d6b47;}
+  .opt.ng{background:var(--ng-soft);border-color:var(--ng);color:#8f2a20;}
+  .opt.dim{opacity:.55;}
+  .opt[disabled]{cursor:default;}
+  .clue-open{border-style:solid;background:#FAFAFB;}
+  .clue-open b{display:block;font-size:.76rem;color:var(--ink-soft);font-weight:700;margin-bottom:2px;}
+  .clue-lock{border-style:dashed;color:var(--accent);font-weight:600;}
+  .explain{background:#FAF8FC;border:1px solid #E6DDF0;border-radius:12px;padding:14px;margin-top:16px;line-height:1.75;font-size:.92rem;}
+  .explain .h{font-weight:800;margin-bottom:4px;}
+  .src{margin-top:8px;font-size:.78rem;color:var(--ink-soft);}
+  .row{display:flex;gap:10px;margin-top:16px;}
+  .btn{flex:1;border:none;border-radius:12px;padding:13px;font-weight:700;font-size:.95rem;}
+  .btn.primary{background:var(--accent);color:#fff;}
+  .btn.ghost{background:var(--surface);border:1px solid var(--border);color:var(--ink-soft);}
+  .report{display:inline-block;background:none;border:none;color:var(--ink-faint);font-size:.78rem;padding:10px 0 0;text-decoration:underline;}
+
+  /* 結算 */
+  .score-big{font-size:2.6rem;font-weight:800;color:var(--accent);margin:4px 0;}
+  .rank{display:inline-block;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);
+    background:#18212B;color:#fff;font-size:.85rem;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;}
+  .toast.show{opacity:1;}
+
+  /* 首頁：綜合挑戰大卡 */
+  .hero{display:block;width:100%;text-align:left;border:none;border-radius:var(--radius);padding:22px 20px;margin-bottom:18px;
+    background:var(--accent);color:#fff;box-shadow:var(--shadow-sm);}
+  .hero-k{font-size:.78rem;font-weight:700;opacity:.8;}
+  .hero-t{font-size:1.45rem;font-weight:800;margin:4px 0 8px;}
+  .hero-d{font-size:.88rem;line-height:1.6;opacity:.92;}
+  .hero-s{margin-top:12px;font-size:.78rem;font-weight:700;opacity:.85;}
+  .section-t{font-size:.9rem;font-weight:800;margin:4px 2px 10px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:.85rem;}
+  .chip.on{border-color:var(--accent);color:var(--accent);font-weight:700;}
+  .tag.type-case{background:#EAF1FB;color:#24568F;}
+  .tag.type-rec{background:#FBF0E4;color:#8A5414;}
+  .tag.type-quiz{background:var(--accent-soft);color:var(--accent);}
+  .rv{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.9rem;line-height:1.55;}
+  .rv b{display:block;font-size:.74rem;margin-bottom:2px;}
+  .rv.ng{background:var(--ng-soft);color:#8f2a20;}
+  .rv.ok{background:var(--ok-soft);color:#1d6b47;}
+  .rbox{margin-top:8px;padding:12px;border:1px solid var(--border);border-radius:12px;background:#FAFAFB;}
+  .rta{display:block;width:100%;margin-top:6px;border:1px solid var(--border);border-radius:10px;padding:10px;font:inherit;font-size:.9rem;resize:vertical;}
+  footer{text-align:center;font-size:.75rem;color:var(--ink-faint);padding:10px 16px 30px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <span class="head-bar"></span>
+    <h1>技服大師之路</h1>
+    <button class="head-btn" id="btnHome" hidden>回首頁</button>
+    <a class="head-btn" id="btnHub" href="../" style="text-decoration:none">工具箱</a>
+  </div>
+</header>
+<main id="app"></main>
+<footer>案例與推薦題取自永光技服報告（已匿名）；觀念題取自永光技術手冊與產品 DM</footer>
+<div class="toast" id="toast"></div>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
