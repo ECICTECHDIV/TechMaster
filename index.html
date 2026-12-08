@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#7A4E9C">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="技服大師之路">
 <style>
   :root{
     --accent:#7A4E9C;
@@ -123,5 +126,11 @@
 <div class="toast" id="toast"></div>
 <script src="./data.js"></script>
 <script src="./app.js"></script>
+<script>
+  // 離線功能：在 https 網站（GitHub Pages、Cloudflare Pages）上自動啟用
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+</script>
 </body>
 </html>
