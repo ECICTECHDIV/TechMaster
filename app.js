@@ -45,7 +45,7 @@ function iconEl(name) {
 const PROCS = ["浸染", "連染", "印花", "其他"];
 const GROUPS = {
   report: {
-    name: "技服案例", src: "技服報告", types: ["case", "rec"], color: "report", icon: "search",
+    name: "技服案例", src: "技服實際案件", types: ["case", "rec"], color: "report", icon: "search",
     desc: "真實技服案件：判斷主因、開對策、推薦產品",
     subName: "製程", subs: PROCS, subOf: (q) => q.proc || "其他",
   },
@@ -242,10 +242,14 @@ function optionBtn(text, j, picked, onPick, pos) {
   else b.disabled = true;
   return b;
 }
+// 技服案例題不顯示年份、地區（避免推敲出撰寫人）；資料裡的 src 只供內部追溯
+function srcLine(type, q) {
+  return type === "case" || type === "rec" ? `題號 ${q.id}` : `出處：${q.src}（題號 ${q.id}）`;
+}
 function afterAnswer(card, q, head, srcText, good) {
   card.append(
     el("div", { class: "explain" + (good ? " good" : "") }, el("div", { class: "h" }, head), q.ex,
-      el("div", { class: "src" }, `出處：${srcText}（題號 ${q.id}）`),
+      el("div", { class: "src" }, srcText),
       reportLink(q)),
     el("div", { class: "nextbar" },
       el("button", { class: "btn primary", onclick: nextQuestion },
@@ -264,7 +268,7 @@ function renderCase(q) {
     app.innerHTML = "";
     const card = el("div", { class: "card" },
       el("div", { class: "tags" }, typeTag("case"), (st.a !== null || (round.sub && round.mode === "basic")) ? el("span", { class: "tag gray" }, q.cat) : null,
-        el("span", { class: "tag gray" }, `${q.src} 技服報告`)),
+        null),
       el("h3", { class: "title" }, q.t),
       el("p", { class: "desc" }, q.d),
       el("div", { class: "step" }, `1. 調查線索（每看一條扣 ${CLUE_COST} 分，依序開啟）`)
@@ -292,7 +296,7 @@ function renderCase(q) {
         draw(true);
       }, pos)));
     }
-    if (st.a !== null) afterAnswer(card, q, `本題得分 ${st.pts} / 10　・　實際處理`, `${q.src} 技服報告`, st.pts === 10);
+    if (st.a !== null) afterAnswer(card, q, `本題得分 ${st.pts} / 10　・　實際處理`, srcLine("case", q), st.pts === 10);
     app.append(...progress(), card);
     if (answered) { const ex = card.querySelector(".explain"); if (ex) ex.scrollIntoView({ behavior: "smooth", block: "center" }); }
   };
@@ -308,7 +312,7 @@ function renderSingle(type, q) {
     app.innerHTML = "";
     const card = el("div", { class: "card" },
       el("div", { class: "tags" }, typeTag(type), (st.a !== null || (round.sub && round.mode === "basic")) ? el("span", { class: "tag gray" }, q.cat) : null,
-        (isRec || st.a !== null) ? el("span", { class: "tag gray" }, isRec ? `${q.src} 技服報告` : q.src) : null),
+        (!isRec && st.a !== null) ? el("span", { class: "tag gray" }, q.src) : null),
       el("h3", { class: "title" }, isRec ? q.t : q.q)
     );
     if (isRec) {
@@ -324,7 +328,7 @@ function renderSingle(type, q) {
     }, pos)));
     if (st.a !== null) {
       const head = st.a === 0 ? "答對了！" : "差一點。";
-      afterAnswer(card, q, isRec ? `${head}　・　報告實際推薦` : head, isRec ? `${q.src} 技服報告` : q.src, st.a === 0);
+      afterAnswer(card, q, isRec ? `${head}　・　實際推薦` : head, srcLine(type, q), st.a === 0);
     }
     app.append(...progress(), card);
     if (answered) { const ex = card.querySelector(".explain"); if (ex) ex.scrollIntoView({ behavior: "smooth", block: "center" }); }
@@ -388,7 +392,7 @@ function renderReview(app) {
         el("div", { class: "rv ok" }, el("b", {}, label ? `${label}・正確答案` : "正確答案"), right));
     });
     card.append(el("div", { class: "explain" }, q.ex,
-      el("div", { class: "src" }, `出處：${w.type !== "case" && w.type !== "rec" ? q.src : q.src + " 技服報告"}（題號 ${q.id}）`)));
+      el("div", { class: "src" }, srcLine(w.type, q))));
     app.append(card);
   });
 }
